@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML / DL / AI — Detailed Study Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg:      #080b12;
+  --surface: #0d1120;
+  --card:    #111827;
+  --border:  #1e2a42;
+  --border2: #2a3a58;
+  --text:    #dde4f5;
+  --text2:   #8a9abf;
+  --text3:   #4a5a80;
+  --p0:      #f97316;
+  --p1:      #38bdf8;
+  --p2:      #34d399;
+  --p3:      #a78bfa;
+  --p0d:     rgba(249,115,22,0.08);
+  --p1d:     rgba(56,189,248,0.08);
+  --p2d:     rgba(52,211,153,0.08);
+  --p3d:     rgba(167,139,250,0.08);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  line-height: 1.7;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.02) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none; z-index: 0;
+}
+
+/* LAYOUT */
+.layout { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 32px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.sb-logo {
+  padding: 0 24px 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.sb-logo-title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--p1), var(--p3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.sb-logo-sub {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+.sb-section { margin-bottom: 6px; }
+.sb-phase {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 24px 6px;
+  display: block;
+}
+.sb-ph0 { color: var(--p0); }
+.sb-ph1 { color: var(--p1); }
+.sb-ph2 { color: var(--p2); }
+.sb-ph3 { color: var(--p3); }
+
+.sb-link {
+  display: block;
+  padding: 7px 24px 7px 32px;
+  font-size: 12.5px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+}
+.sb-link:hover { color: var(--text); background: var(--card); }
+.sb-link.active { color: var(--text); border-left-color: var(--p1); background: var(--p1d); }
+
+/* MAIN */
+.main {
+  flex: 1;
+  padding: 56px 60px 120px 60px;
+  max-width: 860px;
+  overflow-x: hidden;
+}
+
+/* PAGE HEADER */
+.page-header {
+  margin-bottom: 64px;
+  animation: up 0.6s ease both;
+}
+.ph-eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--p1);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ph-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.page-header h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.page-header h1 span {
+  background: linear-gradient(135deg, var(--p1), var(--p3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-header p {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* PHASE DIVIDER */
+.phase-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 72px 0 40px;
+  animation: up 0.5s ease both;
+}
+.pd-badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 3px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.pd0 { color: var(--p0); border-color: var(--p0); background: var(--p0d); }
+.pd1 { color: var(--p1); border-color: var(--p1); background: var(--p1d); }
+.pd2 { color: var(--p2); border-color: var(--p2); background: var(--p2d); }
+.pd3 { color: var(--p3); border-color: var(--p3); background: var(--p3d); }
+
+.pd-line { flex: 1; height: 1px; background: var(--border); }
+.pd-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+.pd-meta {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+.pd0 ~ .pd-title { color: var(--p0); }
+
+/* TOPIC SECTION */
+.topic {
+  margin-bottom: 52px;
+  animation: up 0.5s ease both;
+}
+.topic-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.topic-icon { font-size: 22px; }
+.topic-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.topic-time {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-left: auto;
+}
+
+/* NOTE CARD */
+.note {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.note::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+}
+.ph0 .note::before { background: var(--p0); }
+.ph1 .note::before { background: var(--p1); }
+.ph2 .note::before { background: var(--p2); }
+.ph3 .note::before { background: var(--p3); }
+
+.note-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ph0 .note-title { color: var(--p0); }
+.ph1 .note-title { color: var(--p1); }
+.ph2 .note-title { color: var(--p2); }
+.ph3 .note-title { color: var(--p3); }
+.note-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* CONTENT BLOCKS */
+.note p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+.note p:last-child { margin-bottom: 0; }
+
+.note strong { color: var(--text); font-weight: 600; }
+
+.note-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.mini-card h5 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.ph0 .mini-card h5 { color: var(--p0); }
+.ph1 .mini-card h5 { color: var(--p1); }
+.ph2 .mini-card h5 { color: var(--p2); }
+.ph3 .mini-card h5 { color: var(--p3); }
+
+.mini-card ul { list-style: none; }
+.mini-card ul li {
+  font-size: 12.5px;
+  color: var(--text2);
+  padding: 3px 0;
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+.mini-card ul li::before { content: '›'; flex-shrink: 0; }
+.ph0 .mini-card ul li::before { color: var(--p0); }
+.ph1 .mini-card ul li::before { color: var(--p1); }
+.ph2 .mini-card ul li::before { color: var(--p2); }
+.ph3 .mini-card ul li::before { color: var(--p3); }
+
+/* CODE BLOCK */
+.code-block {
+  background: #050810;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 14px 0;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: var(--p2);
+  overflow-x: auto;
+  line-height: 1.7;
+}
+.code-block .comment { color: var(--text3); }
+.code-block .keyword { color: var(--p3); }
+.code-block .string { color: var(--p0); }
+.code-block .func { color: var(--p1); }
+
+/* CALLOUT */
+.callout {
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.callout-text { color: var(--text2); }
+.callout-text strong { color: var(--text); }
+.callout.tip { background: var(--p1d); border: 1px solid rgba(56,189,248,0.2); }
+.callout.warn { background: var(--p0d); border: 1px solid rgba(249,115,22,0.2); }
+.callout.success { background: var(--p2d); border: 1px solid rgba(52,211,153,0.2); }
+.callout.info { background: var(--p3d); border: 1px solid rgba(167,139,250,0.2); }
+
+/* FORMULA */
+.formula {
+  background: #050810;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 20px;
+  margin: 12px 0;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  color: var(--p1);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* TABLE */
+.note table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 14px 0;
+}
+.note table th {
+  background: var(--surface);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border);
+}
+.note table td {
+  padding: 10px 14px;
+  color: var(--text2);
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+.note table tr:last-child td { border: none; }
+.note table tr:hover td { background: var(--surface); }
+
+/* ANIMATION */
+@keyframes up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 40px 20px 80px; }
+  .note-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-title">ML · DL · AI</div>
+    <div class="sb-logo-sub">// Study Notes</div>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-phase sb-ph0">Phase 0 — Foundation</span>
+    <a class="sb-link" onclick="scrollTo('python')">Python Programming</a>
+    <a class="sb-link" onclick="scrollTo('numpy')">NumPy & Pandas</a>
+    <a class="sb-link" onclick="scrollTo('linalg')">Linear Algebra</a>
+    <a class="sb-link" onclick="scrollTo('stats')">Statistics & Probability</a>
+    <a class="sb-link" onclick="scrollTo('calculus')">Calculus</a>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-phase sb-ph1">Phase 1 — Core ML</span>
+    <a class="sb-link" onclick="scrollTo('regression')">Linear Regression</a>
+    <a class="sb-link" onclick="scrollTo('classification')">Logistic Regression</a>
+    <a class="sb-link" onclick="scrollTo('trees')">Decision Trees & Forests</a>
+    <a class="sb-link" onclick="scrollTo('boosting')">Boosting Methods</a>
+    <a class="sb-link" onclick="scrollTo('svm')">SVM & KNN</a>
+    <a class="sb-link" onclick="scrollTo('unsupervised')">Unsupervised Learning</a>
+    <a class="sb-link" onclick="scrollTo('mlworkflow')">ML Workflow & Evaluation</a>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-phase sb-ph2">Phase 2 — Deep Learning</span>
+    <a class="sb-link" onclick="scrollTo('nn')">Neural Networks</a>
+    <a class="sb-link" onclick="scrollTo('cnn')">CNNs & Computer Vision</a>
+    <a class="sb-link" onclick="scrollTo('nlp')">NLP & Sequence Models</a>
+    <a class="sb-link" onclick="scrollTo('transformers')">Attention & Transformers</a>
+    <a class="sb-link" onclick="scrollTo('generative')">Generative Models</a>
+    <a class="sb-link" onclick="scrollTo('pytorch')">PyTorch Framework</a>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-phase sb-ph3">Phase 3 — Advanced AI</span>
+    <a class="sb-link" onclick="scrollTo('llm')">Large Language Models</a>
+    <a class="sb-link" onclick="scrollTo('finetuning')">Fine-Tuning & PEFT</a>
+    <a class="sb-link" onclick="scrollTo('rag')">RAG Systems</a>
+    <a class="sb-link" onclick="scrollTo('rl')">Reinforcement Learning</a>
+    <a class="sb-link" onclick="scrollTo('mlops')">MLOps & Deployment</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="ph-eyebrow">Complete Study Notes</div>
+    <h1>ML · DL · AI<br><span>Detailed Notes</span></h1>
+    <p>Easy, beginner-friendly explanations for every topic in the roadmap — with examples, formulas, and code snippets.</p>
+  </div>
+
+  <!-- ══════════════════════ PHASE 0 ══════════════════════ -->
+  <div class="phase-divider">
+    <span class="pd-badge pd0">Phase 00</span>
+    <div class="pd-line"></div>
+  </div>
+  <div class="pd-title" style="color:var(--p0);font-size:28px;font-weight:900;letter-spacing:-0.03em;margin-bottom:6px;">Math &amp; Programming Foundation</div>
+  <div class="pd-meta" style="font-family:'Fira Code',monospace;font-size:11px;color:var(--text3);margin-bottom:40px;">// 6–10 weeks · Beginner Level</div>
+
+  <!-- PYTHON -->
+  <div class="topic ph0" id="python">
+    <div class="topic-header">
+      <span class="topic-icon">🐍</span>
+      <span class="topic-title">Python Programming</span>
+      <span class="topic-time">3–4 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What is Python and Why Do We Use It?</div>
+      <p>Python is the most popular programming language for Machine Learning and AI. It is <strong>simple to read and write</strong>, almost like writing in plain English. It has thousands of free libraries (ready-made tools) that make ML tasks very easy.</p>
+      <p>Think of Python like a toolbox. The toolbox itself is the language, and the tools inside (NumPy, Pandas, PyTorch) are the libraries that do the heavy lifting for us.</p>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Beginner Tip:</strong> You do NOT need to memorize everything. Learn by typing code, making mistakes, and fixing them. That is how every programmer learns.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Variables and Data Types</div>
+      <p>A <strong>variable</strong> is a box that stores a value. A <strong>data type</strong> tells Python what kind of value is inside the box.</p>
+      <div class="code-block">
+<span class="comment"># Integer — whole numbers</span>
+age = <span class="string">25</span>
+
+<span class="comment"># Float — decimal numbers</span>
+price = <span class="string">19.99</span>
+
+<span class="comment"># String — text (always in quotes)</span>
+name = <span class="string">"Alice"</span>
+
+<span class="comment"># Boolean — only True or False</span>
+is_student = <span class="keyword">True</span>
+
+<span class="comment"># Print any variable</span>
+<span class="func">print</span>(name, age)  <span class="comment"># Output: Alice 25</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Lists, Tuples, Sets, and Dictionaries</div>
+      <p>These are ways to store <strong>multiple values</strong> in one variable.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>List — Ordered, Changeable</h5>
+          <ul>
+            <li>Use square brackets [ ]</li>
+            <li>Can add, remove, change items</li>
+            <li>Most common in ML for storing data</li>
+            <li>Example: scores = [95, 87, 76, 92]</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Dictionary — Key-Value Pairs</h5>
+          <ul>
+            <li>Use curly braces { }</li>
+            <li>Each item has a name (key) and value</li>
+            <li>Great for storing structured data</li>
+            <li>Example: person = {"name": "Ali", "age": 22}</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Tuple — Ordered, Unchangeable</h5>
+          <ul>
+            <li>Use parentheses ( )</li>
+            <li>Once created, cannot be modified</li>
+            <li>Used for fixed data like coordinates</li>
+            <li>Example: point = (3, 5)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Set — No Duplicates</h5>
+          <ul>
+            <li>Use curly braces { }</li>
+            <li>Automatically removes duplicates</li>
+            <li>Good for unique value collections</li>
+            <li>Example: unique = {1, 2, 3, 2, 1} → {1,2,3}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Loops and Conditionals</div>
+      <p><strong>Loops</strong> repeat a block of code. <strong>Conditionals</strong> make decisions.</p>
+      <div class="code-block">
+<span class="comment"># FOR loop — repeat for each item</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="func">range</span>(<span class="string">5</span>):
+    <span class="func">print</span>(i)  <span class="comment"># prints 0, 1, 2, 3, 4</span>
+
+<span class="comment"># IF condition — make decisions</span>
+score = <span class="string">85</span>
+<span class="keyword">if</span> score >= <span class="string">90</span>:
+    <span class="func">print</span>(<span class="string">"Grade A"</span>)
+<span class="keyword">elif</span> score >= <span class="string">80</span>:
+    <span class="func">print</span>(<span class="string">"Grade B"</span>)  <span class="comment"># This runs</span>
+<span class="keyword">else</span>:
+    <span class="func">print</span>(<span class="string">"Grade C"</span>)
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Functions — Reusable Code Blocks</div>
+      <p>A <strong>function</strong> is a block of code you write once and use many times. Functions take inputs (called parameters), do some work, and return an output.</p>
+      <div class="code-block">
+<span class="comment"># Define a function</span>
+<span class="keyword">def</span> <span class="func">add_numbers</span>(a, b):
+    result = a + b
+    <span class="keyword">return</span> result
+
+<span class="comment"># Call the function</span>
+answer = <span class="func">add_numbers</span>(<span class="string">10</span>, <span class="string">5</span>)
+<span class="func">print</span>(answer)  <span class="comment"># Output: 15</span>
+
+<span class="comment"># Lambda — a tiny one-line function</span>
+square = <span class="keyword">lambda</span> x: x ** <span class="string">2</span>
+<span class="func">print</span>(<span class="func">square</span>(<span class="string">4</span>))  <span class="comment"># Output: 16</span>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><strong>Important:</strong> Functions are the foundation of clean code. In ML, almost everything is built inside functions and classes. Practice writing your own functions daily.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Object-Oriented Programming (OOP)</div>
+      <p>OOP means organizing code into <strong>Classes</strong> and <strong>Objects</strong>. A Class is like a blueprint (e.g., a blueprint for a Car), and an Object is an actual thing created from that blueprint (e.g., your specific red car). In Deep Learning, neural network models are always written as classes.</p>
+      <div class="code-block">
+<span class="keyword">class</span> <span class="func">Dog</span>:
+    <span class="comment"># __init__ runs when you create a new Dog</span>
+    <span class="keyword">def</span> <span class="func">__init__</span>(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+    <span class="keyword">def</span> <span class="func">bark</span>(self):
+        <span class="func">print</span>(<span class="string">f"{self.name} says: Woof!"</span>)
+
+<span class="comment"># Create an object from the class</span>
+my_dog = <span class="func">Dog</span>(<span class="string">"Bruno"</span>, <span class="string">"Labrador"</span>)
+my_dog.<span class="func">bark</span>()  <span class="comment"># Output: Bruno says: Woof!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUMPY -->
+  <div class="topic ph0" id="numpy">
+    <div class="topic-header">
+      <span class="topic-icon">🔢</span>
+      <span class="topic-title">NumPy &amp; Pandas</span>
+      <span class="topic-time">1–2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">NumPy — Numbers at Lightning Speed</div>
+      <p>NumPy is the core math library for Python. In Machine Learning, we work with huge amounts of numbers (millions of data points). Regular Python lists are slow for this. <strong>NumPy arrays are 50x faster</strong> because they use optimized C code under the hood.</p>
+      <p>Everything in ML — images, text, audio — eventually becomes a <strong>NumPy array</strong> (a grid of numbers) before the model can learn from it.</p>
+      <div class="code-block">
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Create an array</span>
+arr = np.<span class="func">array</span>([<span class="string">1</span>, <span class="string">2</span>, <span class="string">3</span>, <span class="string">4</span>, <span class="string">5</span>])
+
+<span class="comment"># Math operations — apply to ALL elements at once</span>
+<span class="func">print</span>(arr * <span class="string">2</span>)     <span class="comment"># [2, 4, 6, 8, 10]</span>
+<span class="func">print</span>(arr.<span class="func">mean</span>())   <span class="comment"># 3.0</span>
+<span class="func">print</span>(arr.<span class="func">std</span>())    <span class="comment"># standard deviation</span>
+
+<span class="comment"># 2D array (matrix)</span>
+matrix = np.<span class="func">array</span>([[<span class="string">1</span>,<span class="string">2</span>,<span class="string">3</span>], [<span class="string">4</span>,<span class="string">5</span>,<span class="string">6</span>]])
+<span class="func">print</span>(matrix.<span class="func">shape</span>)  <span class="comment"># (2, 3) — 2 rows, 3 columns</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Pandas — Working With Data Tables</div>
+      <p><strong>Pandas</strong> is like Excel inside Python. It lets you load, clean, and explore data in tables called <strong>DataFrames</strong>. Before training any ML model, you always use Pandas to prepare your data.</p>
+      <div class="code-block">
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># Load a CSV file</span>
+df = pd.<span class="func">read_csv</span>(<span class="string">"data.csv"</span>)
+
+<span class="comment"># Quick overview</span>
+<span class="func">print</span>(df.<span class="func">head</span>())       <span class="comment"># first 5 rows</span>
+<span class="func">print</span>(df.<span class="func">info</span>())       <span class="comment"># column types</span>
+<span class="func">print</span>(df.<span class="func">describe</span>())   <span class="comment"># statistics</span>
+
+<span class="comment"># Select a column</span>
+ages = df[<span class="string">"age"</span>]
+
+<span class="comment"># Filter rows where age > 25</span>
+adults = df[df[<span class="string">"age"</span>] > <span class="string">25</span>]
+
+<span class="comment"># Handle missing values</span>
+df.<span class="func">fillna</span>(<span class="string">0</span>)          <span class="comment"># replace NaN with 0</span>
+df.<span class="func">dropna</span>()           <span class="comment"># remove rows with NaN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINEAR ALGEBRA -->
+  <div class="topic ph0" id="linalg">
+    <div class="topic-header">
+      <span class="topic-icon">📐</span>
+      <span class="topic-title">Linear Algebra</span>
+      <span class="topic-time">2–3 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Why Linear Algebra Matters in ML</div>
+      <p>Every ML model is just math operating on numbers. <strong>Linear Algebra is the language of that math.</strong> When a neural network processes an image, it is doing thousands of matrix multiplications per second. When you train a model, it is finding the best values in a giant matrix of numbers called weights.</p>
+      <div class="callout info">
+        <span class="callout-icon">🧠</span>
+        <div class="callout-text"><strong>Real Example:</strong> A 1080p image has 1920 × 1080 = ~2 million pixels. Each pixel is a number. The image becomes a matrix of 2 million numbers. A CNN then multiplies this matrix by other matrices to detect patterns. That's Linear Algebra in action.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Vectors — The Building Block</div>
+      <p>A <strong>vector</strong> is simply a list of numbers with a direction. Think of it as an arrow in space. In ML, every data point (one row in your dataset) is a vector.</p>
+      <div class="formula">v = [2, 5, 3]  →  a point in 3D space</div>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Dot Product</h5>
+          <ul>
+            <li>Multiply matching elements, then add</li>
+            <li>[1,2,3] · [4,5,6] = 1×4 + 2×5 + 3×6 = 32</li>
+            <li>Used in: similarity, neural net layers</li>
+            <li>High dot product = vectors point same way</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Vector Norm (Length)</h5>
+          <ul>
+            <li>L2 Norm = √(x² + y² + z²)</li>
+            <li>Measures the "size" of a vector</li>
+            <li>Used in: regularization, normalization</li>
+            <li>Normalize = divide vector by its norm</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Matrices — Grids of Numbers</div>
+      <p>A <strong>matrix</strong> is a 2D grid of numbers with rows and columns. In ML, datasets, images, and model weights are all matrices. The most important operation is <strong>matrix multiplication</strong>.</p>
+      <div class="formula">A (2×3) × B (3×2) = C (2×2)</div>
+      <p><strong>Rule:</strong> The number of columns in the first matrix must match the number of rows in the second matrix. The result has the rows of the first and columns of the second.</p>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Key Insight:</strong> When data (shape: 100×10) passes through a neural network layer (weight matrix shape: 10×64), we get 100×64 as output. This is just matrix multiplication — the whole forward pass of a neural network is this!</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Eigenvalues &amp; Eigenvectors — The Deep Stuff</div>
+      <p>An <strong>eigenvector</strong> of a matrix is a special vector that, when the matrix transforms it, only scales it (does not rotate or change direction). The <strong>eigenvalue</strong> is the scale factor.</p>
+      <p>This sounds abstract, but it is the math behind <strong>PCA (Principal Component Analysis)</strong> — the technique used to reduce the number of features in your dataset while keeping the most important information.</p>
+      <div class="formula">A × v = λ × v</div>
+      <p>Where <strong>A</strong> is a matrix, <strong>v</strong> is an eigenvector, and <strong>λ (lambda)</strong> is the eigenvalue.</p>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="topic ph0" id="stats">
+    <div class="topic-header">
+      <span class="topic-icon">📊</span>
+      <span class="topic-title">Statistics &amp; Probability</span>
+      <span class="topic-time">2–3 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Descriptive Statistics — Summarizing Data</div>
+      <p>Before training any model, you need to <strong>understand your data</strong>. Descriptive statistics gives you a quick snapshot of what your data looks like.</p>
+      <table>
+        <tr><th>Concept</th><th>What It Means</th><th>ML Use Case</th></tr>
+        <tr><td><strong>Mean</strong></td><td>Average of all values</td><td>Feature scaling, imputation</td></tr>
+        <tr><td><strong>Median</strong></td><td>Middle value when sorted</td><td>Robust to outliers</td></tr>
+        <tr><td><strong>Variance</strong></td><td>How spread out values are</td><td>Feature importance</td></tr>
+        <tr><td><strong>Std Dev</strong></td><td>Square root of variance</td><td>Z-score normalization</td></tr>
+        <tr><td><strong>Correlation</strong></td><td>How two features relate</td><td>Feature selection</td></tr>
+      </table>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Bayes' Theorem — The Most Important Formula</div>
+      <p>Bayes' Theorem tells us how to <strong>update our belief</strong> when we get new evidence. It is the foundation of Naive Bayes classifiers and Bayesian deep learning.</p>
+      <div class="formula">P(A|B) = P(B|A) × P(A) / P(B)</div>
+      <p><strong>In simple English:</strong> "What is the probability of A, given that B already happened?"</p>
+      <div class="callout success">
+        <span class="callout-icon">✅</span>
+        <div class="callout-text"><strong>Real Example:</strong> P(spam | email contains "free money") — what is the probability an email is spam, given it contains the phrase "free money"? This is Bayes in action for spam filtering.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Normal Distribution — The Bell Curve</div>
+      <p>The <strong>Normal Distribution</strong> is the most important distribution in statistics and ML. Many natural things follow it: human heights, test scores, measurement errors. When you normalize your data, you are often transforming it to match a normal distribution.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Key Properties</h5>
+          <ul>
+            <li>Symmetric bell shape</li>
+            <li>Mean = Median = Mode</li>
+            <li>68% of data within 1 std dev</li>
+            <li>95% within 2 std devs</li>
+            <li>99.7% within 3 std devs</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>ML Uses</h5>
+          <ul>
+            <li>Weight initialization in neural nets</li>
+            <li>Gaussian Naive Bayes classifier</li>
+            <li>Outlier detection (Z-score)</li>
+            <li>Noise modeling in VAEs</li>
+            <li>Assumption in Linear Regression</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Hypothesis Testing</div>
+      <p><strong>Hypothesis testing</strong> is a method to determine if a result is statistically significant or just happened by chance. Very important when evaluating ML model improvements.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>H0 — Null Hypothesis</h5>
+          <ul>
+            <li>The "boring" default assumption</li>
+            <li>Example: "Model A and Model B perform the same"</li>
+            <li>We try to reject this hypothesis</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>p-value</h5>
+          <ul>
+            <li>Probability the result happened by chance</li>
+            <li>p-value &lt; 0.05 → statistically significant</li>
+            <li>p-value &gt; 0.05 → result might be random</li>
+            <li>Common threshold: 5% (0.05)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULUS -->
+  <div class="topic ph0" id="calculus">
+    <div class="topic-header">
+      <span class="topic-icon">∫</span>
+      <span class="topic-title">Calculus for ML</span>
+      <span class="topic-time">1–2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Derivatives — Measuring Change</div>
+      <p>A <strong>derivative</strong> tells you the slope (steepness) of a function at any point. In ML, we use derivatives to find out <strong>which direction to adjust the model's weights</strong> to reduce the error (loss).</p>
+      <div class="formula">f'(x) = df/dx = "rate of change of f with respect to x"</div>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Simple analogy:</strong> Imagine you are hiking and want to reach the lowest valley. At every step, you check the slope of the ground (derivative) and walk in the downhill direction. This is exactly what Gradient Descent does to train neural networks.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Gradient Descent — The Heart of ML Training</div>
+      <p><strong>Gradient Descent</strong> is the algorithm that trains almost every ML and DL model. It uses the derivative (gradient) of the loss function to update the model's weights step by step until the error is minimized.</p>
+      <div class="formula">w_new = w_old − learning_rate × gradient</div>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>What is the Learning Rate?</h5>
+          <ul>
+            <li>Controls how big each step is</li>
+            <li>Too high → overshoots, never converges</li>
+            <li>Too low → takes forever to train</li>
+            <li>Typical values: 0.1, 0.01, 0.001</li>
+            <li>Most important hyperparameter to tune</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>The Chain Rule</h5>
+          <ul>
+            <li>Used to compute gradients in deep networks</li>
+            <li>Allows backpropagation to work</li>
+            <li>d/dx [f(g(x))] = f'(g(x)) × g'(x)</li>
+            <li>Applied layer-by-layer in neural nets</li>
+            <li>This is how models "learn"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ PHASE 1 ══════════════════════ -->
+  <div class="phase-divider">
+    <span class="pd-badge pd1">Phase 01</span>
+    <div class="pd-line"></div>
+  </div>
+  <div class="pd-title" style="color:var(--p1);font-size:28px;font-weight:900;letter-spacing:-0.03em;margin-bottom:6px;">Core Machine Learning</div>
+  <div class="pd-meta" style="font-family:'Fira Code',monospace;font-size:11px;color:var(--text3);margin-bottom:40px;">// 8–12 weeks · Intermediate Level</div>
+
+  <!-- REGRESSION -->
+  <div class="topic ph1" id="regression">
+    <div class="topic-header">
+      <span class="topic-icon">📈</span>
+      <span class="topic-title">Linear Regression</span>
+      <span class="topic-time">1 week</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What is Linear Regression?</div>
+      <p>Linear Regression is the simplest ML algorithm. It finds the <strong>best straight line</strong> through data points to predict a continuous number (like price, temperature, or salary).</p>
+      <p><strong>Example:</strong> Given a house's size (square feet), predict its price. Regression draws the best line through past data so we can predict future prices.</p>
+      <div class="formula">y = mx + b &nbsp;&nbsp; (Simple) &nbsp;&nbsp;|&nbsp;&nbsp; y = w₁x₁ + w₂x₂ + ... + b &nbsp;&nbsp; (Multiple)</div>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>What it Predicts</h5>
+          <ul>
+            <li>House prices from size and location</li>
+            <li>Sales based on advertising spend</li>
+            <li>Student score from study hours</li>
+            <li>Any continuous number output</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Loss Function — MSE</h5>
+          <ul>
+            <li>MSE = Mean Squared Error</li>
+            <li>Measures how far predictions are from real values</li>
+            <li>MSE = (1/n) × Σ(predicted − actual)²</li>
+            <li>Goal: minimize MSE using Gradient Descent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Ridge, Lasso &amp; Regularization</div>
+      <p>When a model learns the training data <strong>too well</strong> (including noise), it fails on new data. This is called <strong>overfitting</strong>. Regularization adds a penalty to prevent the model from becoming too complex.</p>
+      <table>
+        <tr><th>Method</th><th>Penalty Added</th><th>Effect</th></tr>
+        <tr><td><strong>Ridge (L2)</strong></td><td>Sum of squared weights</td><td>Shrinks all weights toward zero</td></tr>
+        <tr><td><strong>Lasso (L1)</strong></td><td>Sum of absolute weights</td><td>Sets some weights exactly to zero (feature selection)</td></tr>
+        <tr><td><strong>ElasticNet</strong></td><td>Mix of L1 + L2</td><td>Best of both worlds</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- CLASSIFICATION -->
+  <div class="topic ph1" id="classification">
+    <div class="topic-header">
+      <span class="topic-icon">🎯</span>
+      <span class="topic-title">Logistic Regression</span>
+      <span class="topic-time">1 week</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What is Logistic Regression?</div>
+      <p>Despite having "regression" in its name, Logistic Regression is used for <strong>classification</strong> — predicting a category (Yes/No, Spam/Not Spam, Cat/Dog). It uses the <strong>Sigmoid function</strong> to squish any number into a probability between 0 and 1.</p>
+      <div class="formula">σ(x) = 1 / (1 + e⁻ˣ) &nbsp;&nbsp;→&nbsp;&nbsp; Output is always between 0 and 1</div>
+      <div class="callout success">
+        <span class="callout-icon">✅</span>
+        <div class="callout-text"><strong>Decision Rule:</strong> If output ≥ 0.5 → Class 1 (Yes). If output &lt; 0.5 → Class 0 (No). The boundary between classes is called the <strong>decision boundary</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TREES -->
+  <div class="topic ph1" id="trees">
+    <div class="topic-header">
+      <span class="topic-icon">🌲</span>
+      <span class="topic-title">Decision Trees &amp; Random Forests</span>
+      <span class="topic-time">1–2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Decision Trees — Making Decisions Step by Step</div>
+      <p>A Decision Tree is like playing <strong>20 Questions</strong>. It asks a series of yes/no questions about your data and arrives at a prediction. It is very easy to understand and visualize — you can literally draw it out.</p>
+      <p><strong>Example:</strong> Should I play tennis today? → Is it raining? → Is it windy? → etc. Each question is a "node", each answer is a "branch", and the final answer is a "leaf".</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Entropy — Measuring Impurity</h5>
+          <ul>
+            <li>Measures how "mixed" a group is</li>
+            <li>Entropy = 0 → perfectly pure (all same class)</li>
+            <li>Entropy = 1 → perfectly mixed (50/50 split)</li>
+            <li>Tree always tries to reduce entropy</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Gini Impurity</h5>
+          <ul>
+            <li>Alternative to Entropy (slightly faster)</li>
+            <li>Gini = 0 → pure node</li>
+            <li>Gini = 0.5 → maximally impure</li>
+            <li>Scikit-learn uses Gini by default</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><strong>Problem with single trees:</strong> A Decision Tree will memorize the entire training data if not limited (overfitting). That is why we use <strong>Random Forests</strong> — a collection of many trees.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Random Forest — Wisdom of the Crowd</div>
+      <p>A <strong>Random Forest</strong> builds hundreds of Decision Trees, each trained on a random subset of data and features. The final prediction is made by <strong>majority vote</strong> (classification) or <strong>averaging</strong> (regression). More trees = less overfitting = better accuracy.</p>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Analogy:</strong> Asking 1 person for directions might give a wrong answer. Asking 100 people and going with the most common answer is much more reliable. That is Random Forest.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOSTING -->
+  <div class="topic ph1" id="boosting">
+    <div class="topic-header">
+      <span class="topic-icon">⚡</span>
+      <span class="topic-title">Boosting — XGBoost &amp; LightGBM</span>
+      <span class="topic-time">1 week</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What is Boosting?</div>
+      <p>Boosting builds trees <strong>one after another</strong>, where each new tree focuses on correcting the mistakes of the previous ones. Unlike Random Forest (trees in parallel), Boosting trains trees <strong>in sequence</strong>.</p>
+      <p><strong>XGBoost</strong> and <strong>LightGBM</strong> are the most popular boosting algorithms. They win most Kaggle competitions on structured/tabular data.</p>
+      <table>
+        <tr><th>Algorithm</th><th>Speed</th><th>Best For</th><th>Notes</th></tr>
+        <tr><td><strong>XGBoost</strong></td><td>Fast</td><td>Most tabular data</td><td>Most popular in competitions</td></tr>
+        <tr><td><strong>LightGBM</strong></td><td>Very Fast</td><td>Large datasets</td><td>Uses leaf-wise tree growth</td></tr>
+        <tr><td><strong>CatBoost</strong></td><td>Fast</td><td>Categorical features</td><td>Handles text categories well</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SVM -->
+  <div class="topic ph1" id="svm">
+    <div class="topic-header">
+      <span class="topic-icon">🔷</span>
+      <span class="topic-title">SVM &amp; KNN</span>
+      <span class="topic-time">1 week</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Support Vector Machine (SVM)</div>
+      <p>SVM finds the <strong>best boundary line (hyperplane)</strong> that separates two classes with the <strong>maximum margin</strong> (widest gap) between them. It is excellent for small to medium-sized datasets and high-dimensional spaces.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Kernel Trick</h5>
+          <ul>
+            <li>Some data cannot be separated by a line</li>
+            <li>Kernel "maps" data to higher dimensions</li>
+            <li>RBF Kernel — best general purpose</li>
+            <li>Polynomial Kernel — for curved boundaries</li>
+            <li>Linear Kernel — for linearly separable data</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>K-Nearest Neighbors (KNN)</h5>
+          <ul>
+            <li>Simplest algorithm — no training phase!</li>
+            <li>To predict: find K nearest data points</li>
+            <li>Vote by majority (classification)</li>
+            <li>Average their values (regression)</li>
+            <li>Slow on large datasets — avoid for big data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNSUPERVISED -->
+  <div class="topic ph1" id="unsupervised">
+    <div class="topic-header">
+      <span class="topic-icon">🔍</span>
+      <span class="topic-title">Unsupervised Learning</span>
+      <span class="topic-time">2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Supervised vs Unsupervised — The Key Difference</div>
+      <p><strong>Supervised Learning:</strong> You give the model labeled data (input + correct answer). Like a student learning from a textbook with answers.</p>
+      <p><strong>Unsupervised Learning:</strong> You give the model unlabeled data (input only, no answers). The model must find patterns by itself. Like giving someone a box of mixed puzzle pieces and asking them to sort by color without any instructions.</p>
+    </div>
+
+    <div class="note">
+      <div class="note-title">K-Means Clustering</div>
+      <p>K-Means groups data into <strong>K clusters</strong> based on similarity. It is the most popular clustering algorithm.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>How K-Means Works</h5>
+          <ul>
+            <li>Step 1: Randomly place K center points</li>
+            <li>Step 2: Assign each data point to nearest center</li>
+            <li>Step 3: Move centers to average of their group</li>
+            <li>Step 4: Repeat Steps 2-3 until stable</li>
+            <li>Result: K groups of similar data points</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Choosing K — The Elbow Method</h5>
+          <ul>
+            <li>Try K = 1, 2, 3, 4, 5...</li>
+            <li>Plot inertia (within-cluster distance) for each K</li>
+            <li>Find the "elbow" — where improvement slows down</li>
+            <li>That K is your optimal number of clusters</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">PCA — Reducing Dimensions</div>
+      <p><strong>Principal Component Analysis (PCA)</strong> reduces the number of features while keeping as much information as possible. Imagine you have 100 features — PCA can compress them into 10 features that capture 95% of the original information.</p>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Analogy:</strong> A 3D object's shadow on a 2D wall still captures most of its shape. PCA is like finding the best angle to cast a shadow so you lose the least information.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML WORKFLOW -->
+  <div class="topic ph1" id="mlworkflow">
+    <div class="topic-header">
+      <span class="topic-icon">⚙️</span>
+      <span class="topic-title">ML Workflow &amp; Model Evaluation</span>
+      <span class="topic-time">2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">The Full ML Pipeline</div>
+      <p>Every ML project follows a similar sequence of steps. Skipping any step leads to bad models or misleading results.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Step 1 — Data Collection</h5>
+          <ul><li>Gather raw data from CSVs, APIs, databases</li><li>More quality data = better model</li></ul>
+        </div>
+        <div class="mini-card">
+          <h5>Step 2 — EDA</h5>
+          <ul><li>Exploratory Data Analysis</li><li>Visualize distributions, check correlations</li></ul>
+        </div>
+        <div class="mini-card">
+          <h5>Step 3 — Preprocessing</h5>
+          <ul><li>Handle missing values and outliers</li><li>Encode categories, scale features</li></ul>
+        </div>
+        <div class="mini-card">
+          <h5>Step 4 — Modeling</h5>
+          <ul><li>Train multiple models</li><li>Tune hyperparameters</li></ul>
+        </div>
+        <div class="mini-card">
+          <h5>Step 5 — Evaluation</h5>
+          <ul><li>Check metrics on validation set</li><li>Avoid data leakage!</li></ul>
+        </div>
+        <div class="mini-card">
+          <h5>Step 6 — Deployment</h5>
+          <ul><li>Serve model via API or app</li><li>Monitor for data drift</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Evaluation Metrics — How to Judge Your Model</div>
+      <table>
+        <tr><th>Metric</th><th>Formula / Definition</th><th>When to Use</th></tr>
+        <tr><td><strong>Accuracy</strong></td><td>Correct predictions / Total predictions</td><td>Balanced classes</td></tr>
+        <tr><td><strong>Precision</strong></td><td>True Positives / (TP + False Positives)</td><td>When false alarms are costly</td></tr>
+        <tr><td><strong>Recall</strong></td><td>True Positives / (TP + False Negatives)</td><td>When missing cases is costly</td></tr>
+        <tr><td><strong>F1 Score</strong></td><td>2 × (Precision × Recall) / (P + R)</td><td>Imbalanced datasets</td></tr>
+        <tr><td><strong>AUC-ROC</strong></td><td>Area under the ROC curve</td><td>Binary classifiers</td></tr>
+        <tr><td><strong>MSE / RMSE</strong></td><td>Average squared / root squared error</td><td>Regression problems</td></tr>
+      </table>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><strong>Never use Accuracy alone on imbalanced data!</strong> If 95% of emails are not spam, a model that predicts "not spam" every time gets 95% accuracy but is completely useless. Always check Precision, Recall, and F1.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Overfitting vs Underfitting</div>
+      <p>This is the most fundamental concept in all of ML. Getting this right is the difference between a good and a bad model.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Underfitting</h5>
+          <ul>
+            <li>Model is too simple</li>
+            <li>High error on BOTH train and test</li>
+            <li>Fix: use more complex model</li>
+            <li>Fix: add more features</li>
+            <li>Fix: train longer</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Overfitting</h5>
+          <ul>
+            <li>Model memorized training data</li>
+            <li>Low train error, high test error</li>
+            <li>Fix: regularization (L1/L2)</li>
+            <li>Fix: get more training data</li>
+            <li>Fix: use dropout (for neural nets)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ PHASE 2 ══════════════════════ -->
+  <div class="phase-divider">
+    <span class="pd-badge pd2">Phase 02</span>
+    <div class="pd-line"></div>
+  </div>
+  <div class="pd-title" style="color:var(--p2);font-size:28px;font-weight:900;letter-spacing:-0.03em;margin-bottom:6px;">Deep Learning</div>
+  <div class="pd-meta" style="font-family:'Fira Code',monospace;font-size:11px;color:var(--text3);margin-bottom:40px;">// 10–16 weeks · Advanced Level</div>
+
+  <!-- NEURAL NETWORKS -->
+  <div class="topic ph2" id="nn">
+    <div class="topic-header">
+      <span class="topic-icon">🧠</span>
+      <span class="topic-title">Neural Networks</span>
+      <span class="topic-time">3 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">How a Neural Network Works</div>
+      <p>A Neural Network is loosely inspired by the human brain. It consists of layers of interconnected <strong>neurons</strong>. Each neuron takes inputs, multiplies them by weights, adds a bias, and passes the result through an <strong>activation function</strong>.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Layers</h5>
+          <ul>
+            <li><strong>Input Layer</strong> — receives raw data (e.g., pixel values)</li>
+            <li><strong>Hidden Layers</strong> — learn patterns (the "brain")</li>
+            <li><strong>Output Layer</strong> — produces final prediction</li>
+            <li>More hidden layers = "deeper" network</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>One Neuron's Math</h5>
+          <ul>
+            <li>output = activation(Σ(weight × input) + bias)</li>
+            <li>Weights = learnable parameters</li>
+            <li>Bias = allows shifting the output</li>
+            <li>Activation = adds non-linearity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Activation Functions — Adding Non-Linearity</div>
+      <p>Without activation functions, a neural network — no matter how deep — would behave like a single linear equation and could never learn complex patterns. Activation functions break this linearity.</p>
+      <table>
+        <tr><th>Activation</th><th>Formula</th><th>Use Case</th></tr>
+        <tr><td><strong>ReLU</strong></td><td>max(0, x) — negative values → 0</td><td>Hidden layers — most common choice</td></tr>
+        <tr><td><strong>Sigmoid</strong></td><td>1/(1+e⁻ˣ) → output 0 to 1</td><td>Binary output layer</td></tr>
+        <tr><td><strong>Tanh</strong></td><td>output -1 to 1</td><td>Hidden layers (older nets)</td></tr>
+        <tr><td><strong>Softmax</strong></td><td>probabilities summing to 1</td><td>Multi-class output layer</td></tr>
+        <tr><td><strong>GELU</strong></td><td>smooth ReLU variant</td><td>Transformers and modern LLMs</td></tr>
+      </table>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Backpropagation — How Networks Learn</div>
+      <p><strong>Backpropagation</strong> is the algorithm that teaches neural networks. It calculates the gradient of the loss function with respect to every weight using the chain rule of calculus — then updates weights using Gradient Descent.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Forward Pass</h5>
+          <ul>
+            <li>Input flows forward through all layers</li>
+            <li>Output prediction is produced</li>
+            <li>Loss is calculated (how wrong we are)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Backward Pass</h5>
+          <ul>
+            <li>Error flows backward through layers</li>
+            <li>Gradients are computed for every weight</li>
+            <li>Weights are updated to reduce the loss</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">🧠</span>
+        <div class="callout-text"><strong>Vanishing Gradient Problem:</strong> In very deep networks, gradients become extremely small as they travel backward. Earlier layers barely update, so they don't learn. Solutions: ReLU activation, Batch Normalization, Residual connections (ResNet).</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Optimizers — How We Update Weights</div>
+      <p>Optimizers determine <strong>how exactly</strong> to update the weights based on the computed gradients.</p>
+      <table>
+        <tr><th>Optimizer</th><th>Key Idea</th><th>When to Use</th></tr>
+        <tr><td><strong>SGD</strong></td><td>Basic gradient descent with mini-batches</td><td>Simple tasks, when you need full control</td></tr>
+        <tr><td><strong>Momentum</strong></td><td>Adds "velocity" — builds up speed in consistent direction</td><td>Speeds up convergence</td></tr>
+        <tr><td><strong>Adam</strong></td><td>Adaptive learning rates per weight + momentum</td><td>Best default choice for almost everything</td></tr>
+        <tr><td><strong>AdamW</strong></td><td>Adam + proper weight decay</td><td>Transformers, LLMs</td></tr>
+      </table>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Batch Normalization &amp; Dropout</div>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Batch Normalization</h5>
+          <ul>
+            <li>Normalizes outputs of each layer</li>
+            <li>Keeps values in a healthy range</li>
+            <li>Speeds up training significantly</li>
+            <li>Reduces sensitivity to weight initialization</li>
+            <li>Applied before or after activation</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Dropout</h5>
+          <ul>
+            <li>Randomly turns off neurons during training</li>
+            <li>Forces network to not rely on any one path</li>
+            <li>Reduces overfitting dramatically</li>
+            <li>Typical rate: 0.2 to 0.5 (20%-50% of neurons)</li>
+            <li>Turned OFF during inference/testing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CNN -->
+  <div class="topic ph2" id="cnn">
+    <div class="topic-header">
+      <span class="topic-icon">🖼️</span>
+      <span class="topic-title">CNNs &amp; Computer Vision</span>
+      <span class="topic-time">3 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What is a CNN?</div>
+      <p>A <strong>Convolutional Neural Network (CNN)</strong> is a special type of neural network designed for images. Instead of connecting every pixel to every neuron (which would require billions of parameters), CNNs use small learnable <strong>filters</strong> that slide across the image to detect patterns like edges, shapes, and textures.</p>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Real Analogy:</strong> Imagine scanning a photo with a magnifying glass. The glass (filter) slides across the image, highlighting specific patterns. First it finds edges, then shapes, then full objects. That is exactly how a CNN builds understanding layer by layer.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Key CNN Operations</div>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Convolution Layer</h5>
+          <ul>
+            <li>Slides a filter across the image</li>
+            <li>Each filter detects one specific pattern</li>
+            <li>Outputs a "feature map" showing where pattern exists</li>
+            <li>Early layers → edges, later layers → objects</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Pooling Layer</h5>
+          <ul>
+            <li>Shrinks the feature maps (reduces size)</li>
+            <li>MaxPooling: keeps the largest value in each region</li>
+            <li>Reduces computation and prevents overfitting</li>
+            <li>Makes model slightly position-invariant</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Stride</h5>
+          <ul>
+            <li>How many pixels the filter jumps at each step</li>
+            <li>Stride 1 → small steps, large output</li>
+            <li>Stride 2 → big steps, halves output size</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Padding</h5>
+          <ul>
+            <li>Adding zeros around the image border</li>
+            <li>"Same" padding keeps output same size as input</li>
+            <li>Prevents shrinking with each convolution layer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Famous CNN Architectures</div>
+      <table>
+        <tr><th>Architecture</th><th>Year</th><th>Key Innovation</th></tr>
+        <tr><td><strong>AlexNet</strong></td><td>2012</td><td>First deep CNN to win ImageNet; started the DL revolution</td></tr>
+        <tr><td><strong>VGG16/19</strong></td><td>2014</td><td>Very deep network with only 3×3 convolutions</td></tr>
+        <tr><td><strong>ResNet</strong></td><td>2015</td><td>Skip connections solve vanishing gradient; allows 150+ layers</td></tr>
+        <tr><td><strong>EfficientNet</strong></td><td>2019</td><td>Best accuracy-vs-compute tradeoff; scales width, depth, resolution</td></tr>
+        <tr><td><strong>MobileNet</strong></td><td>2017</td><td>Lightweight model for phones and edge devices</td></tr>
+      </table>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Transfer Learning — Don't Train From Scratch</div>
+      <p><strong>Transfer Learning</strong> means taking a model already trained on a huge dataset (like ImageNet with 1.4 million images) and adapting it for your specific task. You don't need millions of images or weeks of training time.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Feature Extraction</h5>
+          <ul>
+            <li>Freeze all pretrained layers (don't change them)</li>
+            <li>Only train the last few layers for your task</li>
+            <li>Fastest approach — great when data is small</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Fine-Tuning</h5>
+          <ul>
+            <li>Unfreeze some/all layers</li>
+            <li>Train with a very small learning rate</li>
+            <li>Adapts the model more to your domain</li>
+            <li>Needs more data than feature extraction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NLP -->
+  <div class="topic ph2" id="nlp">
+    <div class="topic-header">
+      <span class="topic-icon">💬</span>
+      <span class="topic-title">NLP &amp; Sequence Models</span>
+      <span class="topic-time">3 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">How Computers Understand Text</div>
+      <p>Computers only understand numbers. So before processing text, we must convert words into numbers. This process is called <strong>tokenization</strong> and <strong>embedding</strong>.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Tokenization</h5>
+          <ul>
+            <li>Split text into smaller pieces (tokens)</li>
+            <li>Word-level: "Hello world" → ["Hello", "world"]</li>
+            <li>Subword (BPE): "unhappy" → ["un", "happy"]</li>
+            <li>GPT uses ~50,000 subword tokens</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Word Embeddings</h5>
+          <ul>
+            <li>Each word becomes a vector of numbers</li>
+            <li>Similar words have similar vectors</li>
+            <li>"King" − "Man" + "Woman" ≈ "Queen"</li>
+            <li>Word2Vec, GloVe, FastText are popular</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">RNNs, LSTMs &amp; GRUs — Processing Sequences</div>
+      <p>Unlike CNNs that process images all at once, <strong>Recurrent Neural Networks (RNNs)</strong> process text <strong>word by word</strong>, maintaining a "memory" of previous words. This makes them naturally suited for sequences.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>RNN — Basic Recurrent Network</h5>
+          <ul>
+            <li>Processes one word at a time</li>
+            <li>Has a "hidden state" carrying memory</li>
+            <li>Problem: forgets information from long ago</li>
+            <li>Suffers from vanishing gradient</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>LSTM — Long Short-Term Memory</h5>
+          <ul>
+            <li>Designed to remember long-range dependencies</li>
+            <li>Has 3 gates: Input, Forget, Output</li>
+            <li>Forget Gate: decides what to erase from memory</li>
+            <li>Input Gate: decides what new info to store</li>
+            <li>Output Gate: decides what to pass forward</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSFORMERS -->
+  <div class="topic ph2" id="transformers">
+    <div class="topic-header">
+      <span class="topic-icon">⚡</span>
+      <span class="topic-title">Attention &amp; Transformers</span>
+      <span class="topic-time">2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">The Attention Mechanism — The Key Breakthrough</div>
+      <p>The biggest problem with RNNs is that they process text sequentially and struggle with long sentences. <strong>Attention</strong> solves this by allowing the model to look at <strong>all words simultaneously</strong> and decide which ones are most relevant to understand the current word.</p>
+      <div class="callout info">
+        <span class="callout-icon">🧠</span>
+        <div class="callout-text"><strong>Analogy:</strong> When translating "The cat sat on the mat because it was tired" — to understand what "it" refers to, you need to look back at "cat" (not "mat"). Attention lets the model jump directly to "cat" rather than processing every word in order.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Transformer Architecture</div>
+      <p>The <strong>Transformer</strong> (introduced in "Attention Is All You Need", 2017) completely replaced RNNs as the dominant architecture for NLP. It uses only Attention — no recurrence at all. This allows massive parallelization and much better performance.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Encoder (BERT-style)</h5>
+          <ul>
+            <li>Reads the entire input at once</li>
+            <li>Builds deep understanding of context</li>
+            <li>Used for: classification, Q&amp;A, sentence understanding</li>
+            <li>Famous model: BERT by Google</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Decoder (GPT-style)</h5>
+          <ul>
+            <li>Generates output one token at a time</li>
+            <li>Can only look at previous tokens (masked)</li>
+            <li>Used for: text generation, chatbots, coding</li>
+            <li>Famous models: GPT-4, Claude, LLaMA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATIVE -->
+  <div class="topic ph2" id="generative">
+    <div class="topic-header">
+      <span class="topic-icon">🎨</span>
+      <span class="topic-title">Generative Models</span>
+      <span class="topic-time">2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">VAEs, GANs &amp; Diffusion Models</div>
+      <p>Generative models learn to <strong>create new data</strong> — images, audio, text — that looks like the training data but is completely new. They are behind tools like Stable Diffusion, DALL-E, and image-to-image translation.</p>
+      <table>
+        <tr><th>Model</th><th>How it Works</th><th>Famous Use</th></tr>
+        <tr><td><strong>VAE</strong></td><td>Encodes data to a latent space, then decodes back</td><td>Image compression, generation</td></tr>
+        <tr><td><strong>GAN</strong></td><td>Generator vs Discriminator compete; generator gets better</td><td>DeepFakes, face generation</td></tr>
+        <tr><td><strong>Diffusion</strong></td><td>Adds noise, then learns to remove it step by step</td><td>Stable Diffusion, DALL-E 3, Midjourney</td></tr>
+      </table>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>GAN Analogy:</strong> The Generator is a counterfeiter trying to make fake money. The Discriminator is a detective trying to spot fakes. They compete, and the counterfeiter keeps improving until the detective cannot tell real from fake.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PYTORCH -->
+  <div class="topic ph2" id="pytorch">
+    <div class="topic-header">
+      <span class="topic-icon">🔥</span>
+      <span class="topic-title">PyTorch Framework</span>
+      <span class="topic-time">2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Why PyTorch?</div>
+      <p><strong>PyTorch</strong> is the most popular deep learning framework in both research and industry (used by Meta AI, OpenAI, Hugging Face). It is Python-native, very flexible, and easy to debug compared to TensorFlow.</p>
+      <div class="code-block">
+<span class="keyword">import</span> torch
+<span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn
+
+<span class="comment"># Define a simple neural network</span>
+<span class="keyword">class</span> <span class="func">SimpleNet</span>(nn.Module):
+    <span class="keyword">def</span> <span class="func">__init__</span>(self):
+        <span class="func">super</span>().<span class="func">__init__</span>()
+        self.fc1 = nn.<span class="func">Linear</span>(<span class="string">784</span>, <span class="string">256</span>)   <span class="comment"># input → hidden</span>
+        self.fc2 = nn.<span class="func">Linear</span>(<span class="string">256</span>, <span class="string">10</span>)    <span class="comment"># hidden → output</span>
+        self.relu = nn.<span class="func">ReLU</span>()
+
+    <span class="keyword">def</span> <span class="func">forward</span>(self, x):
+        x = self.relu(self.fc1(x))
+        x = self.fc2(x)
+        <span class="keyword">return</span> x
+
+<span class="comment"># Create model and move to GPU if available</span>
+model = <span class="func">SimpleNet</span>()
+device = <span class="string">"cuda"</span> <span class="keyword">if</span> torch.cuda.<span class="func">is_available</span>() <span class="keyword">else</span> <span class="string">"cpu"</span>
+model = model.<span class="func">to</span>(device)
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">The Training Loop</div>
+      <p>Every PyTorch model trains using the same basic loop structure: forward pass → compute loss → backward pass → update weights.</p>
+      <div class="code-block">
+optimizer = torch.optim.<span class="func">Adam</span>(model.<span class="func">parameters</span>(), lr=<span class="string">0.001</span>)
+criterion = nn.<span class="func">CrossEntropyLoss</span>()
+
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="func">range</span>(<span class="string">10</span>):
+    <span class="keyword">for</span> batch_X, batch_y <span class="keyword">in</span> dataloader:
+        <span class="comment"># 1. Forward pass</span>
+        predictions = <span class="func">model</span>(batch_X)
+        loss = <span class="func">criterion</span>(predictions, batch_y)
+
+        <span class="comment"># 2. Backward pass</span>
+        optimizer.<span class="func">zero_grad</span>()   <span class="comment"># clear old gradients</span>
+        loss.<span class="func">backward</span>()          <span class="comment"># compute new gradients</span>
+
+        <span class="comment"># 3. Update weights</span>
+        optimizer.<span class="func">step</span>()
+
+    <span class="func">print</span>(<span class="string">f"Epoch {epoch}: Loss = {loss.item():.4f}"</span>)
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ PHASE 3 ══════════════════════ -->
+  <div class="phase-divider">
+    <span class="pd-badge pd3">Phase 03</span>
+    <div class="pd-line"></div>
+  </div>
+  <div class="pd-title" style="color:var(--p3);font-size:28px;font-weight:900;letter-spacing:-0.03em;margin-bottom:6px;">Advanced AI — Frontier Topics</div>
+  <div class="pd-meta" style="font-family:'Fira Code',monospace;font-size:11px;color:var(--text3);margin-bottom:40px;">// 12–20 weeks · Expert Level</div>
+
+  <!-- LLM -->
+  <div class="topic ph3" id="llm">
+    <div class="topic-header">
+      <span class="topic-icon">🤖</span>
+      <span class="topic-title">Large Language Models (LLMs)</span>
+      <span class="topic-time">4 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What Are LLMs?</div>
+      <p><strong>Large Language Models</strong> are massive Transformer-based neural networks trained on hundreds of billions of words from the internet, books, and code. They learn to predict the next word so well that they develop remarkably broad capabilities — writing, coding, reasoning, and more.</p>
+      <p>GPT-4, Claude, Gemini, and LLaMA are all LLMs. They all share the same core architecture: a <strong>Decoder-only Transformer</strong>.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Scale is the Key</h5>
+          <ul>
+            <li>GPT-2: 1.5 Billion parameters (2019)</li>
+            <li>GPT-3: 175 Billion parameters (2020)</li>
+            <li>GPT-4: ~1 Trillion parameters (estimated)</li>
+            <li>More parameters + more data = better abilities</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Emergent Abilities</h5>
+          <ul>
+            <li>Abilities that appear only at large scale</li>
+            <li>Few-shot learning (learn from examples in prompt)</li>
+            <li>Chain-of-thought reasoning</li>
+            <li>Code generation and debugging</li>
+            <li>Cannot be predicted from small models</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Prompt Engineering</div>
+      <p><strong>Prompt Engineering</strong> is the art of writing instructions to get the best outputs from LLMs. A well-crafted prompt can dramatically improve results without any model training.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Zero-Shot Prompting</h5>
+          <ul>
+            <li>Just ask the question directly</li>
+            <li>"Translate this to French: Hello world"</li>
+            <li>Works for simple, well-defined tasks</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Few-Shot Prompting</h5>
+          <ul>
+            <li>Give 2-5 examples before your question</li>
+            <li>Example: "Positive: great movie → 1 | Bad film → 0 | Wonderful! → ?"</li>
+            <li>Dramatically improves accuracy on specific tasks</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Chain-of-Thought</h5>
+          <ul>
+            <li>Ask the model to "think step by step"</li>
+            <li>Breaks complex problems into smaller parts</li>
+            <li>Massively improves math and reasoning</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>System Prompts</h5>
+          <ul>
+            <li>Set the model's role and behavior</li>
+            <li>"You are an expert Python developer..."</li>
+            <li>Defines tone, style, constraints</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINE-TUNING -->
+  <div class="topic ph3" id="finetuning">
+    <div class="topic-header">
+      <span class="topic-icon">🔧</span>
+      <span class="topic-title">Fine-Tuning &amp; PEFT Methods</span>
+      <span class="topic-time">2 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Why Fine-Tune?</div>
+      <p>A base LLM is trained to predict text generally. To make it excel at a <strong>specific task</strong> (customer support, medical Q&amp;A, coding in your style), you fine-tune it on your own data. Think of it as giving a brilliant generalist some specialized on-the-job training.</p>
+      <table>
+        <tr><th>Method</th><th>What Gets Trained</th><th>Memory Needed</th><th>Best For</th></tr>
+        <tr><td><strong>Full Fine-Tuning</strong></td><td>All parameters</td><td>Very High (80GB+ GPU)</td><td>Maximum quality, big budget</td></tr>
+        <tr><td><strong>LoRA</strong></td><td>Small low-rank matrices added</td><td>Low (16GB GPU)</td><td>Most practical choice</td></tr>
+        <tr><td><strong>QLoRA</strong></td><td>LoRA on quantized model</td><td>Very Low (8GB GPU)</td><td>Fine-tune on consumer GPU</td></tr>
+      </table>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>LoRA Explained Simply:</strong> Instead of modifying the huge original weight matrix, LoRA inserts two tiny matrices that together approximate the change. Training 1% of the original parameters gives 90% of the benefit. This is why everyone uses it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAG -->
+  <div class="topic ph3" id="rag">
+    <div class="topic-header">
+      <span class="topic-icon">🔎</span>
+      <span class="topic-title">RAG — Retrieval Augmented Generation</span>
+      <span class="topic-time">1 week</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What is RAG and Why Does It Matter?</div>
+      <p>LLMs have a knowledge cutoff — they don't know about recent events. Also, they can hallucinate (make up facts). <strong>RAG</strong> solves this by giving the LLM access to a database of documents it can search before answering.</p>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>How RAG Works</h5>
+          <ul>
+            <li>Step 1: Store your documents in a vector database</li>
+            <li>Step 2: User asks a question</li>
+            <li>Step 3: System finds the most relevant documents</li>
+            <li>Step 4: Documents + question sent to LLM</li>
+            <li>Step 5: LLM answers based on real documents</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Vector Database</h5>
+          <ul>
+            <li>Stores text as embedding vectors</li>
+            <li>Can search by semantic similarity</li>
+            <li>Finds relevant content even without exact keyword match</li>
+            <li>Tools: Chroma (local), Pinecone (cloud)</li>
+            <li>Used in: ChatPDF, enterprise search, Q&amp;A bots</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RL -->
+  <div class="topic ph3" id="rl">
+    <div class="topic-header">
+      <span class="topic-icon">🎮</span>
+      <span class="topic-title">Reinforcement Learning</span>
+      <span class="topic-time">3 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">What is Reinforcement Learning?</div>
+      <p>In RL, an <strong>Agent</strong> learns by <strong>trial and error</strong> in an <strong>Environment</strong>. It takes actions, receives rewards (positive) or penalties (negative), and gradually learns which actions lead to the best outcomes. No labeled data needed — just a reward signal.</p>
+      <div class="callout success">
+        <span class="callout-icon">🎮</span>
+        <div class="callout-text"><strong>Famous Examples:</strong> AlphaGo (beat world champion at Go), AlphaStar (beat pro players at StarCraft II), OpenAI Five (beat professional DOTA 2 teams) — all trained using Reinforcement Learning.</div>
+      </div>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Key RL Concepts</h5>
+          <ul>
+            <li><strong>Agent</strong> — the learner / decision maker</li>
+            <li><strong>Environment</strong> — the world it interacts with</li>
+            <li><strong>State</strong> — current situation / observation</li>
+            <li><strong>Action</strong> — what the agent can do</li>
+            <li><strong>Reward</strong> — feedback signal (+ or -)</li>
+            <li><strong>Policy</strong> — the agent's strategy (state → action)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Deep Q-Network (DQN)</h5>
+          <ul>
+            <li>Uses a neural network to estimate Q-values</li>
+            <li>Q-value = expected future reward for an action</li>
+            <li>Agent picks the action with highest Q-value</li>
+            <li>Trained DeepMind to play 49 Atari games</li>
+            <li>Achieved superhuman performance on most</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MLOPS -->
+  <div class="topic ph3" id="mlops">
+    <div class="topic-header">
+      <span class="topic-icon">🚀</span>
+      <span class="topic-title">MLOps &amp; Production Deployment</span>
+      <span class="topic-time">3 weeks</span>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Why MLOps Matters</div>
+      <p>Building a model is only 20% of the work. The other 80% is <strong>getting it into production and keeping it working</strong>. MLOps (ML + DevOps) is the set of practices for deploying, monitoring, and maintaining ML systems reliably.</p>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><strong>Data Drift:</strong> The real world changes over time. A fraud detection model trained on 2020 data may fail in 2024 because fraud patterns have changed. MLOps includes monitoring for this and triggering automatic retraining.</div>
+      </div>
+      <div class="note-grid">
+        <div class="mini-card">
+          <h5>Model Serving with FastAPI</h5>
+          <ul>
+            <li>Wrap your model in a REST API endpoint</li>
+            <li>Anyone can send data and get predictions</li>
+            <li>FastAPI is fast, modern, and auto-documents itself</li>
+            <li>Containerize with Docker for portability</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Experiment Tracking</h5>
+          <ul>
+            <li>Log every training run automatically</li>
+            <li>Track: accuracy, loss, hyperparameters, plots</li>
+            <li>Compare dozens of experiments visually</li>
+            <li>Weights &amp; Biases (W&amp;B) is the industry standard</li>
+            <li>MLflow is a good open-source alternative</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Docker — Packaging Your Model</div>
+      <p><strong>Docker</strong> packages your model, code, and all its dependencies into a single portable container. "It works on my machine" is no longer an excuse — Docker ensures the same environment everywhere.</p>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text"><strong>Analogy:</strong> A Docker container is like a shipping container. Whatever you put inside — furniture, electronics, clothes — can be shipped anywhere in the world and will arrive exactly as packed. Your model container runs identically on your laptop, a cloud server, or anyone else's machine.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div style="margin-top:72px;padding:36px;background:var(--surface);border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--p3);">
+    <div style="font-family:'Fira Code',monospace;font-size:11px;color:var(--p3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px;">// Final Words</div>
+    <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:14px;">These notes cover every major concept from the ML/DL/AI roadmap in plain, easy English. The key to mastering all of this is <strong style="color:var(--text)">building projects at every stage</strong> — not just reading.</p>
+    <p style="font-size:14px;color:var(--text3);line-height:1.8;font-family:'Fira Code',monospace;">Remember: Every expert was once a beginner. Consistency beats intensity. Show up every day, write code, break things, fix them, and keep going.</p>
+  </div>
+
+</main>
+</div>
+
+<script>
+// Highlight active sidebar link on scroll
+const sections = document.querySelectorAll('.topic[id], .phase-divider + *');
+const links = document.querySelectorAll('.sb-link');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('[id]').forEach(el => {
+    if (window.scrollY >= el.offsetTop - 120) current = el.id;
+  });
+  links.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(current)) {
+      link.classList.add('active');
+    }
+  });
+});
+
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
